@@ -1,12 +1,13 @@
-import "../App.css";
+import '../styles/App.css';
+import { FaGithub } from 'react-icons/fa';
 
 export default function Footer() {
   return (
-    <footer>
-      <p id="p-footer">
-        &copy;<span>2025</span> by
-        <a href="https://github.com/oyiDev"> Ronnie Tabiano</a>
-      </p>
-    </footer>
+    <p className='footer-text'>
+      &copy;2025 by{' '}
+      <a href='https://github.com/oyiDev' target='_blank' rel='noopener noreferrer'>
+        <FaGithub />
+      </a>
+    </p>
   );
 }

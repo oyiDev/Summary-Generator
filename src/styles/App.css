@@ -1,0 +1,231 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1e1e1e;
+}
+
+.app-layout {
+  display: flex;
+}
+
+.app-content {
+  flex: 1;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  margin-left: 170px;
+}
+
+.header-title {
+  text-align: center;
+  color: #fff;
+}
+
+.boxes-container {
+  display: flex;
+  /* flex-direction: column; */
+  /* align-items: center; */
+  /* width: 100%; */
+}
+
+/* Input editor */
+#editor {
+  width: 100%;
+  height: 80vh;
+  font-size: 15px;
+  background-color: #2f2f2f;
+  color: #fff;
+  padding: 15px;
+  overflow: auto;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+
+/* Preview output */
+#preview {
+  width: 100%;
+  height: 80vh;
+  font-size: 15px;
+  background-color: #2f2f2f;
+  color: #fff;
+  padding: 15px;
+  overflow: auto;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+
+/* .preview-container {
+  position: relative;
+} */
+
+/* Button Section */
+/* .button-container {
+  display: flex;
+  gap: 10px;
+} */
+
+.edit-button {
+  height: 40px;
+  width: auto;
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 10px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  margin: 20px 0;
+  display: block;
+  transition: all 0.1s ease-in-out;
+}
+
+/* Copy & Edit buttons inside preview */
+.copy-button-container {
+  /* position: absolute; */
+  margin-top: 15px;
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 10px; /* spacing between buttons */
+}
+
+.copy-button {
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  /* padding: 8px; */
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  background-color: #555;
+}
+
+.copied-message {
+  color: #fff8f6;
+  font-size: 8px;
+  /* margin-left: 10px; */
+  /* animation: fadeOut 2s forwards; */
+}
+
+.generate-button {
+  height: 40px;
+  width: 45%;
+  background-color: #000;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 10px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  margin: 20px 0;
+  display: block;
+  transition: all 0.1s ease-in-out;
+}
+
+/* Hover effect */
+.generate-button:hover {
+  background-color: #ebebeb;
+  color: #000;
+  border: 1px solid #000;
+  transform: scale(1.01);
+}
+
+.edit-button:hover {
+  background-color: #ddd;
+  transform: scale(1.01);
+}
+
+/* Active (when clicked) */
+.generate-button:active,
+.edit-button:active {
+  transform: scale(0.97);
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Cursor for typing effect */
+.cursor {
+  display: inline-block;
+  animation: blink 0.2s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Footer Section */
+.footer-text {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(156 163 175);
+}
+
+.footer-text a {
+  color: rgb(156 163 175);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-text a:hover {
+  color: #fff;
+}
+
+/* Generate button container */
+.generate-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Media Section */
+@media screen and (min-width: 768px) {
+  .boxes-container {
+    flex-direction: row;
+    width: 80%;
+  }
+
+  #editor {
+    width: 50%;
+    height: 80vh;
+    margin-right: 10px;
+  }
+
+  #preview {
+    width: 50%;
+    height: 80vh;
+    margin-left: 10px;
+  }
+
+  .generate-container {
+    margin-top: 20px;
+    width: 80%;
+  }
+}
+
+.generate-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  .generate-container {
+    width: 80%; /* aligns with editor + preview width */
+    margin-top: 20px;
+  }
+}
