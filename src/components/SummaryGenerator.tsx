@@ -10,7 +10,7 @@ const SummaryGenerator: React.FC = () => {
   const [summaryText, setSummaryText] = useState<string>('');
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [isEditing, setIsEditing] = useState<boolean>(false); // NEW
+  const [isEditing, setIsEditing] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
 
   const previewRef = useRef<HTMLTextAreaElement | null>(null);
@@ -19,6 +19,13 @@ const SummaryGenerator: React.FC = () => {
     setSummaryText('');
     setIsTyping(true);
     setIsEditing(false);
+
+    // if (speed <= 0) {
+    //   setSummaryText(text);
+    //   setIsTyping(false);
+    //   setIsGenerating(false);
+    //   return;
+    // }
 
     let i = 0;
     const interval = setInterval(() => {
@@ -40,12 +47,15 @@ const SummaryGenerator: React.FC = () => {
     const formattedRemarks = formatRemarks(parsedData.remarks);
     const formattedDate = formatDate(parsedData.installationDate);
 
-    const summary = `*${parsedData.siteId || ''}/MNOSiteID - Company*
+    const summary = ` *${parsedData.siteId || 'SITEID'}/MNOSiteID - Company*
 
 PCCW ICCID: ${formattedIccid || ''}
 Edgesim IP: ${parsedData.edgesimIp || ''}
 Rectifier IP: ${parsedData.rectifierIp || ''}
 Rectifier Brand: ${parsedData.rectifierBrand || ''}
+Rectifier Model:
+Anchor : Globe Telecom, Inc.
+Tenant : Smart Communications, Inc
 Installation: ${formattedDate}
 Acceptance: ${formattedDate}
 PIE/On site: ${parsedData.onSite || ''}
@@ -55,8 +65,8 @@ ATP Support: ${parsedData.atpSupport || 'Nathan/Ronnie'}
 
 *Remarks/Any Concerns:*
 ${formattedRemarks}`;
-
-    typeWriter(summary, 0);
+    // console.log('Final summary before typeWriter:', summary);
+    typeWriter(summary, 1);
   }, [inputText]);
 
   const handleCopy = () => {
@@ -90,7 +100,7 @@ ${formattedRemarks}`;
           ref={previewRef}
           id='preview'
           value={summaryText}
-          readOnly={!isEditing} // only editable in edit mode
+          readOnly={!isEditing}
           onChange={(e) => setSummaryText(e.target.value)}
           className={isTyping ? 'fade-in' : ''}
           placeholder='Generated summary will appear here...'

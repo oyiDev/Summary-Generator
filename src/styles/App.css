@@ -2,6 +2,8 @@ body {
   margin: 0;
   padding: 0;
   background-color: #1e1e1e;
+  /* font-family: monospace; */
+  /* font-size: 400; */
 }
 
 .app-layout {
@@ -15,23 +17,23 @@ body {
   flex-direction: column;
   align-items: center;
   color: #fff;
-  margin-left: 170px;
+  margin-left: 180px;
 }
 
 .header-title {
   text-align: center;
-  color: #fff;
+  color: #da400c;
 }
 
 .boxes-container {
   display: flex;
-  /* flex-direction: column; */
-  /* align-items: center; */
-  /* width: 100%; */
+  /* flex-direction: column;
+  align-items: center;
+  width: 100%; */
 }
 
 /* Input editor */
-#editor {
+/* #editor {
   width: 100%;
   height: 80vh;
   font-size: 15px;
@@ -42,9 +44,11 @@ body {
   border-radius: 10px;
   white-space: pre-wrap;
   box-sizing: border-box;
+  border-color: #da400c;
+  font-family: monospace;
 }
 
-/* Preview output */
+/* Preview output
 #preview {
   width: 100%;
   height: 80vh;
@@ -56,6 +60,25 @@ body {
   border-radius: 10px;
   white-space: pre-wrap;
   box-sizing: border-box;
+  border-color: #da400c;
+  font-family: monospace;
+  resize: none;
+} */
+
+textarea {
+  width: 100%;
+  height: 80vh;
+  font-size: 15px;
+  background-color: #2f2f2f;
+  color: #fff;
+  padding: 15px;
+  overflow: auto;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+  border-color: #da400c;
+  font-family: monospace;
+  resize: none;
 }
 
 /* .preview-container {
@@ -116,7 +139,7 @@ body {
   height: 40px;
   width: 45%;
   background-color: #000;
-  color: #fff;
+  color: #ff6017;
   border: 1px solid #fff;
   padding: 10px 20px;
   border-radius: 15px;
@@ -124,13 +147,12 @@ body {
   margin: 20px 0;
   display: block;
   transition: all 0.1s ease-in-out;
+  border-color: #da400c;
 }
 
 /* Hover effect */
 .generate-button:hover {
-  background-color: #ebebeb;
-  color: #000;
-  border: 1px solid #000;
+  border: 1px solid #da400c;
   transform: scale(1.01);
 }
 
@@ -143,6 +165,7 @@ body {
 .generate-button:active,
 .edit-button:active {
   transform: scale(0.97);
+  background-color: #dddddd4c;
 }
 
 @keyframes fadeOut {

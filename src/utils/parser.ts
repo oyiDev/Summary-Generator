@@ -9,56 +9,57 @@ const parseInput = (text: string): ParsedData => {
   let isParsingRemarks = false;
 
   lines.forEach((line) => {
-    // Check for the start of the remarks section
-    if (line.trim().toLowerCase().includes('remarks/any concerns:')) {
+    const cleanLine = line.trim();
+
+    if (cleanLine.toLowerCase().includes('remarks/any concerns')) {
       isParsingRemarks = true;
       return;
     }
 
     if (isParsingRemarks) {
-      // Stop parsing remarks if an empty line or a new section starts
-      if (line.trim().length === 0 || line.includes(':')) {
+      if (cleanLine.length === 0 || cleanLine.includes(':')) {
         isParsingRemarks = false;
       } else {
-        remarks.push(line.trim());
+        remarks.push(cleanLine);
       }
       return;
     }
 
-    const parts = line.split(':');
+    const parts = cleanLine.split(':');
     if (parts.length > 1) {
       const key = parts[0]
         .trim()
-        .replace(/\*|\/|s$/, '')
+        // .replace(/[^a-z0-9 ]/gi, '')
         .toLowerCase();
       const value = parts.slice(1).join(':').trim();
 
-      switch (key) {
-        case 'ftap site id':
+      switch (true) {
+        case key.includes('ftap site id'):
           data.siteId = value;
           break;
-        case 'pccw iccid':
+        case key.includes('pccw iccid'):
           data.iccid = value;
           break;
-        case 'edgesim ip':
+        case key.includes('edgesim ip'):
           data.edgesimIp = value.split('/')[0];
           break;
-        case 'installation start date':
+        case key.includes('installation start date'):
           data.installationDate = value;
           break;
-        case 'pie on site':
+        case key.includes('pie on site'):
           data.onSite = value;
           break;
-        case 'atp support':
+        case key.includes('atp support'):
           data.atpSupport = value;
           break;
-        case 'rectifier ip':
+        case key.includes('rectifier ip'):
           rectifierIps.push(value);
           break;
-        case 'brand':
+        case key.includes('brand'):
           if (value.toLowerCase() !== 'n/a' && value.length > 0) {
             rectifierBrands.push(value);
           }
+
           break;
         default:
           break;
